@@ -7,6 +7,11 @@ On macOS, use Command+Shift+4 to capture the relevant Terminal/browser area afte
 running each test; include the command, actual result and machine label. Redact
 credentials before sharing. Do not crop away errors/skips to imply a pass.
 
+Already verified locally: 69 automated tests including real PostgreSQL 16; live
+health true/false/true; actual backend-to-database loopback TCP on port 55416.
+See TEST_RESULTS.md and verification-output.txt. The two-laptop and partner-module
+items below remain submission evidence to gather; text logs are not screenshots.
+
 ## Muneeb: current foundation checks
 
 With the backend running on 8000 in another Terminal tab:
@@ -15,7 +20,7 @@ With the backend running on 8000 in another Terminal tab:
 cd ~/sitepulse
 curl -i http://127.0.0.1:8000/api/v1/health
 curl -i http://127.0.0.1:8000/api/v1/websites
-.venv/bin/python -m pytest -q
+.venv/bin/python -m backend.tests.run_postgres
 ```
 
 Capture: Python 3.12 version; PG16 binary/server version; pytest summary with

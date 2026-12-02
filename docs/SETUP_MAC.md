@@ -1,8 +1,33 @@
 # Terminal-only setup on Muneeb's Mac
 
-No VS Code is required. Keep the existing Homebrew installation window open.
-Do not start another brew install or stop PostgreSQL 17. All commands below are
-run from `cd ~/sitepulse`. Commands requiring installation completion are labeled.
+No VS Code is required. Python 3.12 and PostgreSQL 16.16 are now installed on
+Muneeb's Mac. All commands below are run from `cd ~/sitepulse`.
+
+## Already configured on Muneeb's Mac
+
+- Project .venv has all dependencies; 69 tests passed, including real PostgreSQL.
+- The password-protected project cluster is `.local/pg16`, running on 127.0.0.1:55416.
+- Application/test databases are `sitepulse` and `sitepulse_test`, owned by the
+  non-superuser sitepulse database role. Local credentials are in ignored,
+  permission-protected .env/.local files; they were never printed or committed.
+- PostgreSQL 17 remains on 5432. The temporary test API was stopped after checks.
+- Do not run initdb again. Start the API and run all tests with:
+
+```bash
+cd ~/sitepulse
+.venv/bin/python -m backend.tests.run_postgres
+.venv/bin/python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers
+```
+
+After a reboot, start only the existing dedicated cluster first:
+
+```bash
+cd ~/sitepulse
+/opt/homebrew/opt/postgresql@16/bin/pg_ctl -D "$PWD/.local/pg16" -l "$PWD/.local/pg16.log" -o "-h 127.0.0.1 -p 55416 -k $PWD/.local/pgsocket" start
+```
+
+The remaining sections are a fresh-setup reference for another laptop. Do not
+start another Homebrew installation if one is already running; do not stop PG17.
 
 ## 1. Python
 
@@ -104,6 +129,11 @@ echo
 .venv/bin/python -m pytest -q
 unset TEST_DATABASE_URL
 ```
+
+For the configured local environment, `.venv/bin/python -m backend.tests.run_postgres`
+derives the separate `sitepulse_test` URL from .env without displaying it. An
+explicit TEST_DATABASE_URL overrides this. It never runs tests against the
+application database; the fixture still enforces local host, _test suffix and PG16.
 
 Tests refuse a nonlocal driver/host, non-test database name, or non-16 server.
 Do not use a production database. If TEST_DATABASE_URL is unset, three database

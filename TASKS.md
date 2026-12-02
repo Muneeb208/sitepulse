@@ -2,8 +2,8 @@
 
 | Owner | Files / responsibility | State |
 |---|---|---|
-| Muneeb | config.py, database.py, models.py, schemas.py, ports.py, main.py | Implemented; see test results |
-| Muneeb | websites.py, monitoring.py, init_db.py, tests, backend requirements | Implemented; see test results |
+| Muneeb | config.py, database.py, models.py, schemas.py, ports.py, main.py | Implemented; PostgreSQL 16 configured on 55416 |
+| Muneeb | websites.py, monitoring.py, init_db.py, tests, backend requirements | Implemented; 69 tests passed including real PG16 |
 | Muneeb | API_CONTRACT.md, docs, README, .env.example | Shared integration baseline |
 | Mahad | new auth/, security/, middleware/, whoami.py, team_app.py | Not implemented here |
 | Mahad | new sockets/server.py, sockets/client.py, socket tests | Not implemented here |
@@ -19,7 +19,7 @@ Do not claim Phase 1 complete until all items in docs/REQUIREMENTS.md pass.
 ## One-day order
 
 1. Review shared contract; Mahad starts partner files from Muneeb's shared commit.
-2. Finish Homebrew; run isolated PostgreSQL 16 tests without touching PostgreSQL 17.
+2. Completed locally: Homebrew installation, isolated PostgreSQL 16 tests and live health true/false/true; PostgreSQL 17 remains active.
 3. Mahad tests auth/Fernet/admin/whoami/sockets; review each partner's own commits.
 4. Integrate composition and run protected CRUD/monitoring with real cookie login.
 5. Agree a safe final port-5432 arrangement; do not stop existing projects casually.

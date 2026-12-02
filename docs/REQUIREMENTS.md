@@ -11,12 +11,12 @@ and 422-to-400 validation; its generic /records examples are not a required name
 | p2 3.1 | Versioned REST, GET/POST/PATCH/DELETE; status/envelope | main.py, websites.py, schemas.py; auth status evidence pending Mahad |
 | p2 3.1 | Login POST /api/v1/auth/login | Partner contract; Mahad pending |
 | p2 3.1 | Pydantic; invalid input 400 | exception handler + foundation tests |
-| p2 3.1 | Health hostname/env IP/database boolean | health route; actual DB true/false demonstration pending DB16 |
-| p2 3.2 | PostgreSQL16/SQLAlchemy/psycopg2-binary | database.py/models.py/init_db.py; no SQLite fallback |
+| p2 3.1 | Health hostname/env IP/database boolean | Real PG16 health true/false/true verified on isolated 55416; final 5432 evidence pending |
+| p2 3.2 | PostgreSQL16/SQLAlchemy/psycopg2-binary | database.py/models.py/init_db.py; tested on PostgreSQL 16.16; no SQLite fallback |
 | p2-4 3.3 | TCP server/client 9000; four tests; active connection | Mahad pending; docs/EVIDENCE.md checklist |
 | p4 3.4 | whoami local/remote; FastAPI bound 0.0.0.0 | Partner implementation + two-laptop testing pending |
 | p4 3.5 | DB 127.0.0.1:5432 only; TCP connection evidence | Existing PG17 owns 5432; isolated16 test port is provisional, not requirement completion |
-| p4 3.5 | Partner DB connection refused; DB true then false | Must demonstrate after resolving port conflict; do not stop PG17 |
+| p4 3.5 | Partner DB connection refused; DB true then false | Local PG16 true/false and TCP link verified on 55416; partner/refusal and final 5432 pending; do not stop PG17 |
 | p4-5 3.6 | HS256 15-30min; cookie flags; auth/me; bcrypt | Mahad pending; 20min shared contract |
 | p4-5 3.6 | Middleware user/admin; 401/403/admin route | Mahad pending; Muneeb checks website ownership independently |
 | p4-5 3.6 | Sensitive field Fernet; secrets via dotenv; no Git secrets | Encrypted phone column + injectable cipher; production adapter Mahad pending |

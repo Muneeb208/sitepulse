@@ -16,10 +16,19 @@ cd ~/sitepulse
 `backend/requirements-tested.txt` pins the exact runtime and test package versions
 used in the recorded run; install it instead for the same dependency versions.
 
+On Muneeb's Mac, Python 3.12 and PostgreSQL 16.16 are installed. The isolated
+SitePulse database is running on 127.0.0.1:55416 and local .env is configured
+(ignored by Git). PostgreSQL 17 remains on 5432. The university port-5432
+requirement remains pending until a safe arrangement is made.
+
+Run all 69 tests, including real database integration, without exposing credentials:
+
+```bash
+.venv/bin/python -m backend.tests.run_postgres
+```
+
 For a fresh setup, database commands, TextEdit configuration and startup, follow
-[the Mac setup guide](docs/SETUP_MAC.md). Existing PostgreSQL 17 must not be
-disrupted. A provisional isolated PG16 instance can use 55416; the university
-port-5432 requirement remains pending until a safe arrangement is made.
+[the Mac setup guide](docs/SETUP_MAC.md). Do not initialize the existing cluster again.
 
 Once the local .env points to PostgreSQL 16:
 
