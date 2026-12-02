@@ -1,4 +1,5 @@
 # Byte-compiled / optimized / DLL files
+.DS_Store
 __pycache__/
 *.py[codz]
 *$py.class
@@ -151,6 +152,11 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
+.local/
+evidence/
+cookies.txt
 .envrc
 .venv
 env/
