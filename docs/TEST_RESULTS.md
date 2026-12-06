@@ -1,5 +1,9 @@
 # Verification record — 2 December 2026
 
+Latest local execution: [7 December evidence run](LOCAL_EVIDENCE_2026-12-07.md).
+79 automated tests and 42 checked live curl requests passed. Local screenshots
+and sanitized transcripts have been delivered; remote-device/5432 items remain.
+
 These are observed results, not a Phase 1 completion certificate. The initial
 2 December baseline below passed; the merged 6 December integration results are
 recorded at the end. Real remote-device screenshots remain pending.
