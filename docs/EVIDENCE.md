@@ -1,5 +1,9 @@
 # Honest Phase 1 evidence checklist
 
+For the integrated app after PR #1, follow FINAL_PHASE1_TEST_GUIDE.md in order.
+The combined suite passes 79 tests. Real local socket cases 1/3 have been checked;
+the remaining screenshots and remote-device checks still need to be captured.
+
 Capture real output only. Mark pending until performed. Do not expose passwords,
 JWTs, cookies, Fernet keys or .env. Store local evidence under ignored evidence/.
 This document provides commands, not claims that the following tests passed.

@@ -5,10 +5,10 @@
 | Muneeb | config.py, database.py, models.py, schemas.py, ports.py, main.py | Implemented; PostgreSQL 16 configured on 55416 |
 | Muneeb | websites.py, monitoring.py, init_db.py, tests, backend requirements | Implemented; 69 tests passed including real PG16 |
 | Muneeb | API_CONTRACT.md, docs, README, .env.example | Shared integration baseline |
-| Mahad | new auth/, security/, middleware/, whoami.py, team_app.py | Not implemented here |
-| Mahad | new sockets/server.py, sockets/client.py, socket tests | Not implemented here |
-| Mahad | requirements-auth.txt, own auth/integration tests/docs | Pending |
-| Both | Review shared contract, integrate partner branch, two-laptop evidence | Pending |
+| Mahad | auth/, security/, middleware/, whoami.py, team_app.py | Implemented; PR #1 reviewed and merged on 6 December 2026 |
+| Mahad | backend/sockets/server.py, client.py, socket tests | Implemented; local socket tests 1/3 verified; remote 2/4 pending |
+| Mahad | requirements-auth.txt, own auth/integration tests/docs | Implemented; combined suite: 79 passed, no skips |
+| Both | Review shared contract, integrate partner branch, two-laptop evidence | Code integrated; remaining evidence in docs/FINAL_PHASE1_TEST_GUIDE.md |
 
 Muneeb does not edit or commit Mahad's implementation. Mahad imports the shared
 models and dependencies rather than creating a second Base/User. He composes the
@@ -20,8 +20,8 @@ Do not claim Phase 1 complete until all items in docs/REQUIREMENTS.md pass.
 
 1. Review shared contract; Mahad starts partner files from Muneeb's shared commit.
 2. Completed locally: Homebrew installation, isolated PostgreSQL 16 tests and live health true/false/true; PostgreSQL 17 remains active.
-3. Mahad tests auth/Fernet/admin/whoami/sockets; review each partner's own commits.
-4. Integrate composition and run protected CRUD/monitoring with real cookie login.
+3. Completed: reviewed Mahad's auth/Fernet/admin/whoami/socket implementation and preserved his three commits.
+4. Completed: integrated composition and passed 79 combined tests, including real cookie auth and encrypted website CRUD on PostgreSQL 16. Manual screenshots remain.
 5. Agree a safe final port-5432 arrangement; do not stop existing projects casually.
 6. Both laptops on Wi-Fi/hotspot: gather required screenshots and fill report table.
 

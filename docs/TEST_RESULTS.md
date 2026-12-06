@@ -1,7 +1,8 @@
 # Verification record — 2 December 2026
 
-These are observed results, not a Phase 1 completion certificate. Muneeb's database
-integration passed; Mahad's production integration and two-laptop evidence remain.
+These are observed results, not a Phase 1 completion certificate. The initial
+2 December baseline below passed; the merged 6 December integration results are
+recorded at the end. Real remote-device screenshots remain pending.
 
 ## Environment observed
 
@@ -72,7 +73,7 @@ count as Mahad's completed production encryption/authentication work.
   monitoring explicitly uses certifi roots with certificate and hostname checking
   enabled. TLS verification was never disabled.
 
-## Pending verification
+## Pending verification after initial 2 December baseline
 
 - Production Mahad authentication/Fernet/middleware/whoami/socket integration.
 - Real two-laptop networking, final PG16 port 5432 arrangement, screenshots and report evidence.
@@ -80,3 +81,40 @@ count as Mahad's completed production encryption/authentication work.
 See verification-output.txt for the captured initial PG16 test run, live health
 JSON and actual TCP output; these are text results, not fabricated screenshots.
 See SETUP_MAC.md for exact local commands and EVIDENCE.md for required screenshots.
+
+## Integration review and merge — 6 December 2026
+
+- Reviewed Mahad's head 1acdecd, all 20 added files, against the shared baseline.
+  No merge-blocking findings in the assigned scope; whitespace checks passed.
+- Independent pre-merge test run: 79 passed, no skips, 1 existing test-library
+  deprecation warning in 5.56 seconds, against PostgreSQL 16.16.
+- PR #1 approved under Muneeb208, changed from draft to ready, and merged into
+  phase1/backend as d26186152246ae963e8ca2e9cb47bfa0e22cdd42. Mahad80's three
+  commits and authorship were preserved. main was not changed.
+- The merged local working branch passed 79 tests with no skips and 1 warning
+  in 5.90 seconds using backend.tests.run_postgres. pip check reported no broken
+  requirements. Production auth/Fernet adapter integration is now covered.
+- Real socket test 1: localhost listener and localhost client reported LOCAL,
+  client IP 127.0.0.1, and an established TCP connection.
+- Real socket test 3: wildcard listener and same-Mac LAN client reported LOCAL,
+  client/server IP 192.168.1.18, and an established TCP connection.
+- A supplemental same-Mac attempt at the LAN address while bound only to
+  127.0.0.1 was refused. This was not labelled as partner-laptop test 2.
+- Transcript: LOCAL_SOCKET_CHECKS_2026-12-06.txt. No remote results or screenshots
+  were fabricated. Both owned temporary socket listeners were stopped.
+- Missing/blank local JWT/Fernet settings were configured in ignored .env,
+  with private keys not displayed. Existing non-empty keys were preserved.
+  SERVER_IP was set to the current local LAN address for the demonstration.
+- The merged integrated app was started on port 8000: actual health returned
+  200 with database true, local whoami returned 200/local, auth/me without a
+  cookie returned 401, and Swagger returned 200. No demo accounts were created
+  by these public-route checks; user-driven screenshots remain to be captured.
+
+Remaining: real second-device tests 2/4, remote whoami, external DB refusal,
+final PostgreSQL 16/5432 evidence, manual screenshots and report. The brief
+specifies the same Wi-Fi/hotspot. Any VPN/VM/phone substitute needs TA approval
+and an accurate method label. See FINAL_PHASE1_TEST_GUIDE.md for the sequence.
+The user currently has only the Mac available; no second-device or VM test has
+been claimed. Disk space is low. Only our temporary package installers and the
+cached Python/PG16/ICU installers fetched for this project were cleared; installed
+software and database data were retained.

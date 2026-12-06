@@ -5,7 +5,7 @@ Muneeb's Mac. All commands below are run from `cd ~/sitepulse`.
 
 ## Already configured on Muneeb's Mac
 
-- Project .venv has all dependencies; 69 tests passed, including real PostgreSQL.
+- Project .venv has backend/auth dependencies; 79 combined tests passed, including real PostgreSQL.
 - The password-protected project cluster is `.local/pg16`, running on 127.0.0.1:55416.
 - Application/test databases are `sitepulse` and `sitepulse_test`, owned by the
   non-superuser sitepulse database role. Local credentials are in ignored,
@@ -16,7 +16,7 @@ Muneeb's Mac. All commands below are run from `cd ~/sitepulse`.
 ```bash
 cd ~/sitepulse
 .venv/bin/python -m backend.tests.run_postgres
-.venv/bin/python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers
+.venv/bin/python -m uvicorn backend.app.team_app:app --host 0.0.0.0 --port 8000 --no-proxy-headers
 ```
 
 After a reboot, start only the existing dedicated cluster first:
@@ -49,8 +49,10 @@ cd ~/sitepulse
 .venv/bin/python -m pip install -r backend/requirements-dev.txt
 ```
 
-The dev dependency cryptography is for the test fixture. Mahad must declare his
-production PyJWT/bcrypt/cryptography dependencies in requirements-auth.txt.
+Install backend/requirements-auth.txt as well as requirements-dev.txt for the
+integrated app. Mahad's production PyJWT/bcrypt/Fernet dependencies are included
+there. The initial requirements-tested.txt snapshot covers the original baseline;
+auth dependencies must still be installed separately.
 For the exact tested versions, install `backend/requirements-tested.txt` instead
 of the version ranges in requirements-dev.txt.
 
@@ -107,13 +109,13 @@ plain HTTP Phase 1. Do not paste .env into chat or include it in screenshots.
 
 ```bash
 .venv/bin/python -m backend.init_db
-.venv/bin/python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers
+.venv/bin/python -m uvicorn backend.app.team_app:app --host 0.0.0.0 --port 8000 --no-proxy-headers
 ```
 
-Open [Swagger](http://127.0.0.1:8000/docs). Until Mahad integrates his modules,
-health is public and protected endpoints return 401. Do not add a fake login.
-After integration, replace backend.app.main:app with backend.app.team_app:app
-and install Mahad's requirements-auth.txt.
+Open [Swagger](http://127.0.0.1:8000/docs). Mahad's PR #1 is now merged: use
+team_app:app and configure valid local JWT_SECRET/FERNET_KEY values. Public health
+works without login; protected routes require the real login cookie. Follow
+FINAL_PHASE1_TEST_GUIDE.md for registration, login and the remaining screenshots.
 
 ## 4. Real PostgreSQL integration tests
 
@@ -136,7 +138,7 @@ explicit TEST_DATABASE_URL overrides this. It never runs tests against the
 application database; the fixture still enforces local host, _test suffix and PG16.
 
 Tests refuse a nonlocal driver/host, non-test database name, or non-16 server.
-Do not use a production database. If TEST_DATABASE_URL is unset, three database
+Do not use a production database. If TEST_DATABASE_URL is unset, database-dependent
 integration tests are explicitly skipped; unit tests do not claim ORM/DB success.
 
 ## 5. Stop/start only the dedicated SitePulse server

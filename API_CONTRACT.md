@@ -1,5 +1,9 @@
 # SitePulse Phase 1 shared contract v1
 
+Status, 6 December 2026: Mahad's implementation was reviewed and merged in PR #1.
+Run backend.app.team_app:app for the integrated application. The combined suite
+passes 79 tests. See docs/FINAL_PHASE1_TEST_GUIDE.md for remaining manual evidence.
+
 Member 1 (Muneeb) owns this contract, shared ORM/schema/foundation and website code.
 Mahad owns authentication, role middleware, Fernet implementation, whoami and sockets.
 Agree shared changes before implementation. Website records are the project's form
@@ -103,7 +107,8 @@ existing schemas. Coordinate schema edits; no migration framework needed today.
 
 Mahad adds his own `backend/app/team_app.py` composition module, auth/security/
 middleware/whoami modules, socket server/client and `requirements-auth.txt`.
-Suggested composition (illustrative imports; these files do not exist yet):
+Composition example (these modules now exist; team_app.py also installs the
+admin router and role middleware):
 
 ```python
 from .main import create_app
@@ -136,7 +141,7 @@ never stores plaintext. Test-only encryption adapters are not production modules
 Default `backend.app.main:app` deliberately returns 401 for website requests.
 It is the foundation, not a completed authentication system.
 
-### Partner-owned route agreement (pending Mahad implementation/review)
+### Partner-owned routes (implemented and reviewed in PR #1)
 
 | Method | Route | Requirement |
 |---|---|---|

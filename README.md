@@ -9,8 +9,8 @@ via python-dotenv. Nothing connects, initializes tables or seeds users at import
 
 ```bash
 cd ~/sitepulse
-.venv/bin/python -m pip install -r backend/requirements-dev.txt
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pip install -r backend/requirements-dev.txt -r backend/requirements-auth.txt
+.venv/bin/python -m backend.tests.run_postgres
 ```
 
 `backend/requirements-tested.txt` pins the exact runtime and test package versions
@@ -21,7 +21,7 @@ SitePulse database is running on 127.0.0.1:55416 and local .env is configured
 (ignored by Git). PostgreSQL 17 remains on 5432. The university port-5432
 requirement remains pending until a safe arrangement is made.
 
-Run all 69 tests, including real database integration, without exposing credentials:
+Run all 79 combined tests, including real database integration, without exposing credentials:
 
 ```bash
 .venv/bin/python -m backend.tests.run_postgres
@@ -34,7 +34,7 @@ Once the local .env points to PostgreSQL 16:
 
 ```bash
 .venv/bin/python -m backend.init_db
-.venv/bin/python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers
+.venv/bin/python -m uvicorn backend.app.team_app:app --host 0.0.0.0 --port 8000 --no-proxy-headers
 ```
 
 [Swagger](http://127.0.0.1:8000/docs), [health](http://127.0.0.1:8000/api/v1/health).
@@ -42,11 +42,17 @@ Health uses the same success/data/error envelope as other API routes. Set
 SERVER_IP to your LAN IP for partner tests. PostgreSQL reachability is true only
 for a responding PostgreSQL 16 server; an unavailable or wrong-major DB is false.
 
-**Partner integration pending:** default protected routes return 401. Mahad owns
-JWT/bcrypt/Fernet/role middleware/whoami/sockets; none are implemented as a bypass
-here. He supplies a verified Principal dependency, Fernet adapter and routers
-through create_app in his own team_app.py. See the [shared contract](API_CONTRACT.md).
-Phone encryption tests use a test-only Fernet fixture, not Mahad's production code.
+**Integrated:** Mahad's [PR #1](https://github.com/Muneeb208/sitepulse/pull/1) was
+reviewed and merged into phase1/backend on 6 December 2026, preserving his three
+commits. team_app integrates JWT cookie auth, bcrypt, Fernet, admin role checks
+and whoami; TCP client/server programs are in backend/sockets. Configure private
+JWT_SECRET/FERNET_KEY in .env before using the integrated app. The foundation-only
+main:app still deliberately denies protected access. See the [shared contract](API_CONTRACT.md).
+
+Follow the [step-by-step final test and screenshot guide](docs/FINAL_PHASE1_TEST_GUIDE.md).
+Remote-device evidence and the final port-5432 arrangement remain pending. A VPN,
+VM or phone substitute for the specified same-Wi-Fi/hotspot setup needs TA approval
+and must be labelled accurately. Automated tests are not two-laptop screenshots.
 
 Website checks allow public HTTP/HTTPS on default ports only, validate all DNS
 answers, pin a validated address, verify TLS, ignore proxies, never follow
