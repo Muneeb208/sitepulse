@@ -1,0 +1,17 @@
+test1-local-loopback: server binds 127.0.0.1; client targets 127.0.0.1
+{"client_ip": "127.0.0.1", "client_port": 58258, "server_ip": "127.0.0.1", "server_port": 9000, "classification": "LOCAL"}
+COMMAND     PID                 USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+python3.1 11037 sheikhmuneeburrehman    3u  IPv4 0xb9b17b6cb5d4c12c      0t0  TCP 127.0.0.1:9000 (LISTEN)
+python3.1 11037 sheikhmuneeburrehman    4u  IPv4 0xb98054797f9f8d25      0t0  TCP 127.0.0.1:9000->127.0.0.1:58258 (ESTABLISHED)
+python3.1 11038 sheikhmuneeburrehman    3u  IPv4 0xc3f0298b91499989      0t0  TCP 127.0.0.1:58258->127.0.0.1:9000 (ESTABLISHED)
+
+Supplemental SAME-MAC LAN-address refusal (not partner test 2):
+Connection to 192.168.1.18:9000 failed: [Errno 61] Connection refused
+test3-local-LAN: server binds 0.0.0.0; client targets 192.168.1.18
+{"client_ip": "192.168.1.18", "client_port": 58262, "server_ip": "192.168.1.18", "server_port": 9000, "classification": "LOCAL"}
+COMMAND     PID                 USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+python3.1 11046 sheikhmuneeburrehman    3u  IPv4 0xb25247ab23fd7c43      0t0  TCP *:9000 (LISTEN)
+python3.1 11046 sheikhmuneeburrehman    4u  IPv4  0x3a9e671e401c546      0t0  TCP 192.168.1.18:9000->192.168.1.18:58262 (ESTABLISHED)
+python3.1 11047 sheikhmuneeburrehman    3u  IPv4 0x2e23c3d4e8edc80e      0t0  TCP 192.168.1.18:58262->192.168.1.18:9000 (ESTABLISHED)
+
+Actual remote-device tests 2 and 4 remain pending. No remote result is inferred from these local checks.

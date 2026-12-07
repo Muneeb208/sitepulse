@@ -1,0 +1,20 @@
+postgres (PostgreSQL) 16.16 (Homebrew)
+
+.....................................................................    [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/sheikhmuneeburrehman/sitepulse/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+69 passed, 1 warning in 1.01s
+
+Live PostgreSQL 16 health sequence (port 55416):
+{"success": true, "data": {"hostname": "muneeb-sitepulse", "ip": "127.0.0.1", "database": true}, "error": null}
+{"success": true, "data": {"hostname": "muneeb-sitepulse", "ip": "127.0.0.1", "database": false}, "error": null}
+{"success": true, "data": {"hostname": "muneeb-sitepulse", "ip": "127.0.0.1", "database": true}, "error": null}
+Actual local TCP connections:
+COMMAND     PID                 USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+postgres  25324 sheikhmuneeburrehman    5u  IPv4  0x4e296ab36a4051d      0t0  TCP 127.0.0.1:55416 (LISTEN)
+python3.1 25344 sheikhmuneeburrehman    8u  IPv4 0x9ea1ed8e0fdb1a87      0t0  TCP 127.0.0.1:53119->127.0.0.1:55416 (ESTABLISHED)
+postgres  25345 sheikhmuneeburrehman    9u  IPv4 0x584cb8246cd1fe5e      0t0  TCP 127.0.0.1:55416->127.0.0.1:53119 (ESTABLISHED)
