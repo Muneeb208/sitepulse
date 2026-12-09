@@ -11,9 +11,16 @@ contracts, the recorded 79 passing automated tests and 42 checked live curl
 requests, selected real evidence screenshots, local socket tests and networking
 question explanations.
 
-Outstanding items are explicitly marked: genuine second-device cases 2/4,
-remote whoami, external database refusal and final PostgreSQL 16 port-5432
-evidence. No substitute topology or unperformed test is presented as passed.
+On **9 December 2026**, the Mac and an Ubuntu VM on its private virtual
+network passed TCP cases 2 and 4, remote whoami, and external rejection of
+database connections. The guest ran PostgreSQL 16.16 on loopback port 5432.
+Health reported true, false and true during a controlled guest database
+outage. The Mac's PostgreSQL 17 kept the same PID and accepted connections
+before, during and after the outage.
+
+The phase brief specifies a physical two-laptop Wi-Fi/hotspot demonstration.
+Acceptance of the virtual LAN as a substitute remains for the instructor to
+confirm.
 
 Screenshot provenance: four captures in the local archive are direct Swagger
 responses; the others show the matching saved actual test output in a browser.
@@ -26,3 +33,8 @@ real captures from the running app on this Mac. Full captures, readable crops
 and checksums are in [screenshots](screenshots/). Other figures retain their
 7 December captured-output provenance. The automated suite was not rerun
 for this screenshot update.
+
+[Virtual LAN evidence](screenshots/virtual-lan/) includes a direct Swagger
+screenshot for remote whoami and browser captures of the saved socket and
+database command output. The combined transcript includes both test timestamps.
+The Mac account name was redacted before publication.
