@@ -53,3 +53,18 @@ with Mahad before changing his modules.
 Final evidence still requires both VMs, the static addresses and routes,
 bidirectional connectivity, name resolution, listening services, integrated
 browser usage, proxy client IP evidence and a reboot recovery check.
+
+## Verified on the Mac
+
+On 9 December 2026 the production build passed and Vite forwarded API
+requests to the existing Phase 1 backend. The browser signed in, displayed
+the user role, saved all three website fields, kept the record after a full
+reload, and returned to sign-in when a signed-out user opened the protected
+route. The registration and change-password pages rendered in the browser.
+Separate HTTP requests through Vite proved registration, password change,
+rejection of the old password, sign-in with the new password and logout.
+
+[Local browser evidence](../reports/phase2/local-website-saved.jpg) uses a
+disposable account and sample record. The existing Mac PostgreSQL 16
+instance on port 55416 supported this local test. The VM2 requirement remains
+PostgreSQL 16 on loopback port 5432. These checks are local integration evidence.
