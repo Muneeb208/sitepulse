@@ -68,3 +68,69 @@ rejection of the old password, sign-in with the new password and logout.
 disposable account and sample record. The existing Mac PostgreSQL 16
 instance on port 55416 supported this local test. The VM2 requirement remains
 PostgreSQL 16 on loopback port 5432. These checks are local integration evidence.
+
+## Configure both lab adapters
+
+Set the hypervisor's host-only adapter to `192.168.51.1/24`, disable its DHCP
+server, and attach both guests to it in addition to their NAT adapters.
+On the Mac, the host-only network must be reachable directly through the
+virtual adapter. A route through the Wi-Fi gateway means the lab adapter
+is missing. On this Mac, the existing Lima VM uses a different VZ NAT
+network. A Lima host-only network requires administrator setup of
+[socket_vmnet](https://lima-vm.io/docs/config/network/managed/macos/).
+
+In each VM console, use `ip -br link` and `ip route` to identify the host-only
+interface by the virtual NIC's MAC address. Keep the NAT interface's existing
+DHCP and default route. Set the hostname with `sudo hostnamectl set-hostname`
+and the name in the addressing table. Copy the corresponding
+[web](../deploy/phase2/netplan-web.yaml) or [API](../deploy/phase2/netplan-api.yaml)
+template to `/etc/netplan/90-sitepulse-lab.yaml` with mode 0600. Replace
+`lab0` with the identified interface and keep the lab interface's DHCP off
+in any existing netplan definition. Validate with `sudo netplan generate`
+and apply with `sudo netplan try` from the console. Check `ip -br addr`
+and `ip route` before testing both directions with ping.
+
+## Deploy and check VM1
+
+Build on the Mac and upload to the SSH user of VM1. Replace `your-vm-user`
+with the Ubuntu login name.
+
+```sh
+npm ci --prefix frontend
+npm run build --prefix frontend
+web_ssh=your-vm-user@192.168.51.10
+ssh "$web_ssh" 'mkdir -p ~/sitepulse-release'
+scp -r frontend/dist deploy/phase2/nginx-lab.conf "$web_ssh:sitepulse-release/"
+```
+
+On VM1, install the Ubuntu Nginx package, then add
+`192.168.51.20 api.lab.local` to `/etc/hosts` after checking for old
+entries. Verify `getent ahostsv4 api.lab.local` returns `192.168.51.20`.
+
+```sh
+sudo install -d -m 0755 /var/www/app
+sudo cp -R ~/sitepulse-release/dist/. /var/www/app/
+sudo install -m 0644 ~/sitepulse-release/nginx-lab.conf /etc/nginx/sites-available/lab
+# On a fresh lab VM, disable the stock default site if it is enabled.
+if [ -L /etc/nginx/sites-enabled/default ]; then sudo unlink /etc/nginx/sites-enabled/default; fi
+sudo ln -sfn /etc/nginx/sites-available/lab /etc/nginx/sites-enabled/lab
+sudo nginx -t
+sudo systemctl enable --now nginx
+sudo systemctl reload nginx
+```
+
+Once VM2 is serving the integrated API, run `python3 deploy/phase2/smoke.py`
+from the Mac checkout. This checks the production assets, SPA refresh,
+database health from `25051-api`, the backend's Nginx peer address and the
+logged-out response through VM1. Then verify sign-in, saving a record and
+refreshing the records list in the browser at `http://192.168.51.10`.
+Capture the `X-Real-IP` evidence separately in VM2's backend logs using the
+team's proxy logging configuration.
+
+On 9 December, this smoke check passed against a real Nginx 1.30.8 instance
+on Mac loopback. The local run used the built Vue assets and the existing
+FastAPI/PostgreSQL backend, with the listen address, document root and
+upstream adjusted for the Mac. A separate local request sequence confirmed
+the HttpOnly cookie passed through Nginx, the saved record was readable while
+signed in, and logout returned the profile endpoint to 401. The VM IPs and
+reboot behavior are still pending live verification.
