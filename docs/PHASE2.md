@@ -175,3 +175,22 @@ After a controlled reboot of VM2, confirm the expected names, bindings and
 `systemctl is-active postgresql@16-main sitepulse-api`, and rerun the Mac
 smoke check through VM1. Collect the actual screenshot evidence after these
 checks complete.
+
+### Staged VM checkpoint
+
+On 10 December, both Ubuntu 24.04 arm64 guests booted with their assigned
+hostnames. The web guest passed `nginx -t`, resolved `api.lab.local` to
+`192.168.51.20` via its hosts file, and returned the real Vue entry point
+with HTTP 200 on a local request to `/websites`. Both guests passed
+`netplan generate`.
+
+The API guest initialized the real PostgreSQL 16.16 schema on loopback
+port 5432. A temporary Gunicorn/Uvicorn listener on the API guest's
+loopback interface returned `database: true`. A forwarded-IP header did
+not alter the observed TCP peer. After rebooting the guests, Nginx and
+PostgreSQL restarted automatically. The production Gunicorn unit is
+enabled and needs the static lab interface for its bind address.
+
+The host-only network still needs to be started on the Mac. The guest-local
+checks do not establish cross-VM reachability, production API recovery,
+or the through-Nginx client IP result.
