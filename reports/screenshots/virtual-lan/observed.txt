@@ -1,0 +1,101 @@
+SitePulse Phase 1 | Mac client + Linux VM server | 2026-12-09T15:18:19.224240+05:00
+$ limactl shell --workdir / sitepulse-phase1 -- ip -4 addr show dev phase1net
+3: phase1net: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 192.168.64.2/24 metric 100 brd 192.168.64.255 scope global dynamic phase1net
+       valid_lft 3548sec preferred_lft 3548sec
+Mac client: 192.168.64.1; Ubuntu VM server: 192.168.64.2
+$ lsof -nP -iTCP:5432 -sTCP:LISTEN
+COMMAND   PID                 USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+postgres 1086 [macOS user]    7u  IPv6 0xbdb221883befd4bd      0t0  TCP [::1]:5432 (LISTEN)
+postgres 1086 [macOS user]    8u  IPv4 0x5a0c3d38249ca437      0t0  TCP 127.0.0.1:5432 (LISTEN)
+$ "pg_isready (Mac PG17)" -h 127.0.0.1 -p 5432
+127.0.0.1:5432 - accepting connections
+
+SOCKET CASE 2 | Mac targets VM interface; listener bound to loopback
+Listening on 127.0.0.1:9000
+$ limactl shell --workdir / sitepulse-phase1 -- ss -ltn "sport = :9000"
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      128        127.0.0.1:9000      0.0.0.0:*
+$ python3 -m backend.sockets.client 192.168.64.2
+Connection to 192.168.64.2:9000 failed: [Errno 61] Connection refused
+PASS: VM loopback listener refused the Mac client.
+
+SOCKET CASE 4 | Mac targets VM interface; listener bound to all IPv4 interfaces
+Listening on 0.0.0.0:9000
+{"client_ip": "192.168.64.1", "client_port": 64984, "server_ip": "192.168.64.2", "server_port": 9000, "classification": "REMOTE"}
+$ limactl shell --workdir / sitepulse-phase1 -- ss -tn state established "sport = :9000"
+Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+0      0       192.168.64.2:9000 192.168.64.1:64984
+PASS: REMOTE four-tuple matches the established TCP socket.
+
+SitePulse Phase 1 | Mac client + Linux VM server | 2026-12-09T15:27:14.046139+05:00
+REMOTE WHOAMI
+GET http://192.168.64.2:8000/api/v1/whoami -> HTTP 200
+{
+  "success": true,
+  "data": {
+    "client_ip": "192.168.64.1",
+    "server_ip": "192.168.64.2",
+    "classification": "remote"
+  },
+  "error": null
+}
+PASS: application observed the Mac as a remote network peer.
+
+POSTGRESQL 16 ON VM LOOPBACK PORT 5432
+GET http://192.168.64.2:8000/api/v1/health -> HTTP 200
+{
+  "success": true,
+  "data": {
+    "hostname": "sitepulse-phase1-vm",
+    "ip": "192.168.64.2",
+    "database": true
+  },
+  "error": null
+}
+$ limactl shell --workdir / sitepulse-phase1 -- sudo -u postgres psql -X -Atc "SELECT current_setting('server_version'), current_setting('listen_addresses'), current_setting('port')"
+16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)|localhost|5432
+$ limactl shell --workdir / sitepulse-phase1 -- ss -ltn "sport = :5432"
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      200        127.0.0.1:5432      0.0.0.0:*
+$ limactl shell --workdir / sitepulse-phase1 -- ss -tn state established "sport = :5432"
+Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+0      0          127.0.0.1:5432    127.0.0.1:47084
+Mac TCP connect to 192.168.64.2:5432
+ConnectionRefusedError: [Errno 61] Connection refused
+PASS: the API has an established loopback database connection and the Mac TCP connection was refused.
+
+CONTROLLED VM DATABASE OUTAGE
+$ limactl shell --workdir / sitepulse-phase1 -- sudo pg_ctlcluster 16 main stop
+
+GET http://192.168.64.2:8000/api/v1/health -> HTTP 200
+{
+  "success": true,
+  "data": {
+    "hostname": "sitepulse-phase1-vm",
+    "ip": "192.168.64.2",
+    "database": false
+  },
+  "error": null
+}
+$ "pg_isready (Mac PG17)" -h 127.0.0.1 -p 5432
+127.0.0.1:5432 - accepting connections
+$ limactl shell --workdir / sitepulse-phase1 -- sudo pg_ctlcluster 16 main start
+
+GET http://192.168.64.2:8000/api/v1/health -> HTTP 200
+{
+  "success": true,
+  "data": {
+    "hostname": "sitepulse-phase1-vm",
+    "ip": "192.168.64.2",
+    "database": true
+  },
+  "error": null
+}
+$ lsof -nP -iTCP:5432 -sTCP:LISTEN
+COMMAND   PID                 USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+postgres 1086 [macOS user]    7u  IPv6 0xbdb221883befd4bd      0t0  TCP [::1]:5432 (LISTEN)
+postgres 1086 [macOS user]    8u  IPv4 0x5a0c3d38249ca437      0t0  TCP 127.0.0.1:5432 (LISTEN)
+$ "pg_isready (Mac PG17)" -h 127.0.0.1 -p 5432
+127.0.0.1:5432 - accepting connections
+PASS: VM health true / false / true. Mac PostgreSQL 17 listener stayed up with the same PID.
