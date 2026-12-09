@@ -1,0 +1,18 @@
+[Unit]
+Description=SitePulse Phase 2 API
+Wants=network-online.target postgresql@16-main.service
+After=network-online.target postgresql@16-main.service
+
+[Service]
+Type=simple
+User=sitepulse
+Group=sitepulse
+WorkingDirectory=/opt/sitepulse
+EnvironmentFile=/etc/sitepulse/api.env
+ExecStart=/opt/sitepulse/.venv/bin/gunicorn --bind 192.168.51.20:8000 --workers 2 --worker-class uvicorn_worker.UvicornWorker --forwarded-allow-ips="" --access-logfile - --error-logfile - deploy.phase2.proxy_app:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

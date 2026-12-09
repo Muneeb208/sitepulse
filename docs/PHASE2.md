@@ -134,3 +134,44 @@ upstream adjusted for the Mac. A separate local request sequence confirmed
 the HttpOnly cookie passed through Nginx, the saved record was readable while
 signed in, and logout returned the profile endpoint to 401. The VM IPs and
 reboot behavior are still pending live verification.
+
+## Enable VM2 and observe the proxy
+
+Install Python 3.12 and PostgreSQL 16 on `25051-api`. Put the checkout in
+`/opt/sitepulse`, create the `sitepulse` Linux service account and virtual
+environment there, and install `deploy/phase2/requirements-api.txt`. The
+service account needs read and execute access to the checkout and its virtual
+environment. Store `DATABASE_URL`, `JWT_SECRET`, `FERNET_KEY`,
+`SERVER_HOSTNAME=25051-api`, `SERVER_IP=192.168.51.20` and `COOKIE_SECURE=false`
+in a root-readable `/etc/sitepulse/api.env`. Initialize the schema with
+`python -m backend.init_db` under the same service environment.
+
+Use a dedicated app role and database. For an app role named `sitepulse`
+with a database named `sitepulse`, put its rules above the general rules
+in `pg_hba.conf`:
+
+```text
+local all sitepulse reject
+host sitepulse sitepulse 127.0.0.1/32 scram-sha-256
+host all sitepulse 0.0.0.0/0 reject
+host all sitepulse ::/0 reject
+```
+
+Use `listen_addresses = 'localhost'` and port 5432. Install the
+[systemd unit](../deploy/phase2/sitepulse-api.service) in
+`/etc/systemd/system/`. Run `sudo systemctl daemon-reload`, then
+`sudo systemctl enable --now postgresql sitepulse-api` after the lab interface
+is configured. Gunicorn starts Uvicorn workers on `192.168.51.20:8000`.
+Forwarded IP interpretation is disabled so `whoami` reports the real TCP peer.
+
+From the Mac, request `http://192.168.51.10/api/v1/whoami`. On VM2, run
+`sudo journalctl -u sitepulse-api -n 25 --no-pager`. The deployment wrapper
+records a separate `x_real_ip` only for `whoami` received from the designated
+VM1 peer. With the prescribed topology, expect
+`tcp_peer=192.168.51.10 x_real_ip=192.168.51.1`. This observation does not
+change authentication or the JSON response.
+
+After a controlled reboot of VM2, confirm the expected names, bindings and
+`systemctl is-active postgresql@16-main sitepulse-api`, and rerun the Mac
+smoke check through VM1. Collect the actual screenshot evidence after these
+checks complete.
