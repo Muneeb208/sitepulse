@@ -194,3 +194,20 @@ enabled and needs the static lab interface for its bind address.
 The host-only network still needs to be started on the Mac. The guest-local
 checks do not establish cross-VM reachability, production API recovery,
 or the through-Nginx client IP result.
+
+### Live guest network and recovery
+
+On 10 December both guests used their assigned static `lab0` addresses,
+with the default route on the separate NAT interface. They pinged each
+other with zero packet loss. VM1 resolved `api.lab.local` through its hosts
+file and the production Nginx smoke test passed from VM1 through to VM2.
+Gunicorn listened on `192.168.51.20:8000` and PostgreSQL on
+`127.0.0.1:5432`. VM2's boot ID changed during the reboot check and
+both services came back automatically. Health through VM1 again reported
+`database: true`.
+
+The successful proxy log in this run reports `.10` for both addresses
+because the request originated on VM1. The macOS host bridge initialized at
+`192.168.18.1`; the host-side `192.168.51.1/24` alias and the browser
+demonstration remained pending at this checkpoint.
+[Observed output](../reports/phase2/guest-lab-verification.txt).
