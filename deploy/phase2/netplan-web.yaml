@@ -1,0 +1,9 @@
+# Replace "lab0" with the VM's host-only interface from ip link.
+network:
+  version: 2
+  ethernets:
+    lab0:
+      dhcp4: false
+      dhcp6: false
+      addresses:
+        - 192.168.51.10/24

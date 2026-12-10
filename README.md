@@ -1,7 +1,16 @@
-# SitePulse — Phase 1 backend
+# SitePulse
 
-Computer Networks university project. Muneeb's FastAPI/PostgreSQL foundation,
-owned website CRUD, safe manual HTTP monitoring and history. No frontend.
+Computer Networks university project for website monitoring. Phase 2 connects the
+Vue frontend to the FastAPI backend and PostgreSQL 16 through Nginx on two Ubuntu VMs.
+
+- [Phase 2 report and screenshots](reports/phase2/README.md)
+- [Phase 2 setup and deployment](docs/PHASE2.md)
+- [Phase 1 report](reports/Phase1_Report.pdf)
+
+## Phase 1 backend
+
+Muneeb implemented the FastAPI/PostgreSQL foundation, owned website CRUD,
+safe manual HTTP monitoring and history.
 
 Use Python 3.12, PostgreSQL 16, SQLAlchemy 2 + psycopg2-binary. No SQLite runtime
 or test-database substitute. Configuration is loaded from the repository .env
