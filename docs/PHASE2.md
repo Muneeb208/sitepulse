@@ -211,3 +211,7 @@ because the request originated on VM1. The macOS host bridge initialized at
 `192.168.18.1`; the host-side `192.168.51.1/24` alias and the browser
 demonstration remained pending at this checkpoint.
 [Observed output](../reports/phase2/guest-lab-verification.txt).
+
+### Final deployment verification
+
+The Mac-to-VM deployment passed on 10 December. See the [Phase 2 report and evidence](../reports/phase2/README.md) for the browser, proxy peer, and reboot checks.

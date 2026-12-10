@@ -1,0 +1,97 @@
+=== Mac host-only address and route ===
+	inet 192.168.18.1 netmask 0xffffff00 broadcast 192.168.18.255
+	inet 192.168.51.1 netmask 0xffffff00 broadcast 192.168.51.255
+  interface: bridge100
+
+=== 25051-web: static IP, MAC, routes, name resolution and services ===
+25051-web
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             192.168.5.15/24 metric 200 fe80::5055:55ff:fee4:df65/64
+lab0             UP             192.168.51.10/24 fe80::5055:55ff:fe98:4d61/64
+lab0             UP             52:55:55:98:4d:61 <BROADCAST,MULTICAST,UP,LOWER_UP>
+default via 192.168.5.2 dev eth0 proto dhcp src 192.168.5.15 metric 200
+192.168.5.0/24 dev eth0 proto kernel scope link src 192.168.5.15 metric 200
+192.168.5.2 dev eth0 proto dhcp scope link src 192.168.5.15 metric 200
+192.168.51.0/24 dev lab0 proto kernel scope link src 192.168.51.10
+192.168.51.20 api.lab.local
+192.168.51.20   STREAM api.lab.local
+192.168.51.20   DGRAM
+192.168.51.20   RAW
+PING api.lab.local (192.168.51.20) 56(84) bytes of data.
+64 bytes from api.lab.local (192.168.51.20): icmp_seq=1 ttl=64 time=0.983 ms
+64 bytes from api.lab.local (192.168.51.20): icmp_seq=2 ttl=64 time=1.22 ms
+
+--- api.lab.local ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1005ms
+rtt min/avg/max/mdev = 0.983/1.101/1.220/0.118 ms
+192.168.51.20 lladdr 52:55:55:c1:64:dc DELAY
+Netid State  Recv-Q Send-Q     Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=252,fd=18))
+udp   UNCONN 0      0          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=252,fd=16))
+udp   UNCONN 0      0      192.168.5.15%eth0:68        0.0.0.0:*    users:(("systemd-network",pid=424,fd=24))
+udp   UNCONN 0      0                0.0.0.0:5353      0.0.0.0:*    users:(("systemd-resolve",pid=252,fd=11))
+udp   UNCONN 0      0                   [::]:5353         [::]:*    users:(("systemd-resolve",pid=252,fd=12))
+tcp   LISTEN 0      4096          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=252,fd=19))
+tcp   LISTEN 0      4096             0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=585,fd=3),("systemd",pid=1,fd=102))
+tcp   LISTEN 0      511              0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=515,fd=5),("nginx",pid=514,fd=5),("nginx",pid=513,fd=5))
+tcp   LISTEN 0      4096       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=252,fd=17))
+tcp   LISTEN 0      4096                [::]:22           [::]:*    users:(("sshd",pid=585,fd=4),("systemd",pid=1,fd=103))
+
+=== 25051-api: static IP, MAC, routes, reachability and services ===
+25051-api
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             192.168.5.15/24 metric 200 fe80::5055:55ff:fe7b:e86e/64
+lab0             UP             192.168.51.20/24 fe80::5055:55ff:fec1:64dc/64
+lab0             UP             52:55:55:c1:64:dc <BROADCAST,MULTICAST,UP,LOWER_UP>
+default via 192.168.5.2 dev eth0 proto dhcp src 192.168.5.15 metric 200
+192.168.5.0/24 dev eth0 proto kernel scope link src 192.168.5.15 metric 200
+192.168.5.2 dev eth0 proto dhcp scope link src 192.168.5.15 metric 200
+192.168.51.0/24 dev lab0 proto kernel scope link src 192.168.51.20
+PING 192.168.51.10 (192.168.51.10) 56(84) bytes of data.
+64 bytes from 192.168.51.10: icmp_seq=1 ttl=64 time=0.376 ms
+64 bytes from 192.168.51.10: icmp_seq=2 ttl=64 time=0.857 ms
+
+--- 192.168.51.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1066ms
+rtt min/avg/max/mdev = 0.376/0.616/0.857/0.240 ms
+192.168.51.10 lladdr 52:55:55:98:4d:61 DELAY
+Netid State  Recv-Q Send-Q     Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=254,fd=18))
+udp   UNCONN 0      0          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=254,fd=16))
+udp   UNCONN 0      0      192.168.5.15%eth0:68        0.0.0.0:*    users:(("systemd-network",pid=381,fd=23))
+udp   UNCONN 0      0                0.0.0.0:5353      0.0.0.0:*    users:(("systemd-resolve",pid=254,fd=11))
+udp   UNCONN 0      0                   [::]:5353         [::]:*    users:(("systemd-resolve",pid=254,fd=12))
+tcp   LISTEN 0      2048       192.168.51.20:8000      0.0.0.0:*    users:(("gunicorn",pid=750,fd=3),("gunicorn",pid=749,fd=3),("gunicorn",pid=718,fd=3))
+tcp   LISTEN 0      200            127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=498,fd=6))
+tcp   LISTEN 0      4096             0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=589,fd=3),("systemd",pid=1,fd=190))
+tcp   LISTEN 0      4096          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=254,fd=19))
+tcp   LISTEN 0      4096       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=254,fd=17))
+tcp   LISTEN 0      4096                [::]:22           [::]:*    users:(("sshd",pid=589,fd=4),("systemd",pid=1,fd=191))
+active
+active
+
+=== Mac browser origin to Nginx to API ===
+/ -> HTTP 200
+/login -> HTTP 200
+/register -> HTTP 200
+/password -> HTTP 200
+/websites -> HTTP 200
+/assets/index-DcqntCRW.js -> HTTP 200
+/assets/index-Bz37ddHj.css -> HTTP 200
+/api/v1/health -> HTTP 200
+/api/v1/whoami -> HTTP 200
+/api/v1/auth/me -> HTTP 401
+PASS: static routes and assets, proxied database health, TCP peer, and logged-out profile
+{"success":true,"data":{"hostname":"25051-api","ip":"192.168.51.20","database":true},"error":null}
+{"success":true,"data":{"client_ip":"192.168.51.10","server_ip":"192.168.51.20","classification":"remote"},"error":null}
+[2026-12-10 18:59:08 +0500] [749] [INFO] whoami tcp_peer=192.168.51.10 x_real_ip=192.168.51.1
+[2026-12-10 18:59:08 +0500] [749] [INFO] whoami tcp_peer=192.168.51.10 x_real_ip=192.168.51.1
+=== 25051-web: Linux host lookup order ===
+hosts:          files dns
+
+=== 25051-api: database settings and rules ===
+16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)|localhost|5432
+local||reject
+host|127.0.0.1|scram-sha-256
+host|0.0.0.0|reject
+host|::|reject
