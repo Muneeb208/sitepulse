@@ -1,5 +1,7 @@
 # SitePulse Phase 2 — Deployment verification
 
+[Download the Phase 2 submission report (PDF)](Phase2_Report.pdf).
+
 **Observed 10 December 2026, Asia/Karachi.** Vue 3 and Vite provide the
 frontend. Ubuntu VM1 serves the production assets and proxies the relative
 API paths. Ubuntu VM2 runs the integrated FastAPI app and PostgreSQL 16.16.
