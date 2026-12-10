@@ -3,7 +3,8 @@
 Computer Networks university project for website monitoring. Phase 2 connects the
 Vue frontend to the FastAPI backend and PostgreSQL 16 through Nginx on two Ubuntu VMs.
 
-- [Phase 2 report and screenshots](reports/phase2/README.md)
+- [Phase 2 submission report (PDF)](reports/phase2/Phase2_Report.pdf)
+- [Phase 2 screenshots and command output](reports/phase2/README.md)
 - [Phase 2 setup and deployment](docs/PHASE2.md)
 - [Phase 1 report](reports/Phase1_Report.pdf)
 
