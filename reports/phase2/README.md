@@ -40,8 +40,16 @@ The Mac used the `192.168.51.1` alias for the lab requests.
   that the health request through VM1 again reported `database: true`.
   PostgreSQL 17 on the Mac remained reachable.
 
-The app and API images are live browser captures. Images of shell checks
-show recorded output displayed in the browser. Demo values are fictional.
+The direct-run app and API images are live browser captures. Demo values are
+fictional.
+
+The report also includes the original [macOS Terminal capture of the 10 December
+network, proxy and reboot output](mac-terminal-network-reboot.png) and
+[macOS Terminal capture of the 13 December PKT authentication
+output](mac-terminal-auth.png). Both Terminal captures display saved test output.
+The [website record](mac-chrome-websites.jpg) and [health
+response](mac-chrome-health.jpg) were captured in Chrome on the Mac on
+13 December PKT using the temporary SSH-forwarded route.
 
 ## Member 2 authentication verification
 
