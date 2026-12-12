@@ -43,6 +43,15 @@ The Mac used the `192.168.51.1` alias for the lab requests.
 The app and API images are live browser captures. Images of shell checks
 show recorded output displayed in the browser. Demo values are fictional.
 
+## Member 2 authentication verification
+
+Mahad's script and Windows connectivity observations were merged through
+[PR #7](https://github.com/Muneeb208/sitepulse/pull/7). On 13 December, all ten
+auth checks passed from Muneeb's Mac through temporary SSH forwarding to
+Nginx on VM1 and the running API and PostgreSQL on VM2. The same-day direct
+host-only attempt stopped before registration because the Mac bridge was
+down. [Commands and actual results](mahad-auth-verification.md).
+
 ## Networking questions
 
 1. The subnet is `192.168.51.0/24`, with broadcast `192.168.51.255` and 254
