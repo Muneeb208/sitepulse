@@ -51,6 +51,14 @@ The [website record](mac-chrome-websites.jpg) and [health
 response](mac-chrome-health.jpg) were captured in Chrome on the Mac on
 13 December PKT using the temporary SSH-forwarded route.
 
+## Live VM retest, 18 December 2026
+
+The [web VM Terminal capture](vm-web-terminal-18-dec.png) shows name
+resolution, the ping to the API VM, the Nginx listener and a proxied health
+response with `database: true`. The [API VM Terminal
+capture](vm-api-terminal-18-dec.png) shows the reverse ping and the active
+Gunicorn and PostgreSQL listeners. Both pings reported zero packet loss.
+
 ## Member 2 authentication verification
 
 Mahad's script and Windows connectivity observations were merged through
